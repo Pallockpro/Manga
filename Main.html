@@ -4,31 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
     <title>Manga Reader</title>
-    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
-        /* ----- RESET & BASE ----- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0d0d0d; color: #e0e0e0; min-height: 100vh; display: flex; flex-direction: column; }
+        a { color: #bb86fc; text-decoration: none; }
 
-        body {
-            background: #0d0d0d;
-            color: #e0e0e0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            color: #bb86fc;
-            text-decoration: none;
-        }
-
-        /* ----- HEADER ----- */
         header {
             background: #1a1a1a;
             padding: 16px 20px;
@@ -42,17 +23,8 @@
             z-index: 100;
             gap: 12px;
         }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #bb86fc;
-            letter-spacing: 1px;
-        }
-        .logo i {
-            margin-right: 8px;
-        }
-
+        .logo { font-size: 1.6rem; font-weight: 700; color: #bb86fc; letter-spacing: 1px; }
+        .logo i { margin-right: 8px; }
         .search-box {
             flex: 1 1 280px;
             display: flex;
@@ -62,9 +34,7 @@
             border: 1px solid #444;
             transition: border 0.2s;
         }
-        .search-box:focus-within {
-            border-color: #bb86fc;
-        }
+        .search-box:focus-within { border-color: #bb86fc; }
         .search-box input {
             flex: 1;
             padding: 10px 16px;
@@ -75,9 +45,7 @@
             font-size: 1rem;
             min-width: 120px;
         }
-        .search-box input::placeholder {
-            color: #888;
-        }
+        .search-box input::placeholder { color: #888; }
         .search-box button {
             background: transparent;
             border: none;
@@ -87,48 +55,20 @@
             font-size: 1.1rem;
             transition: color 0.2s;
         }
-        .search-box button:hover {
-            color: #bb86fc;
-        }
+        .search-box button:hover { color: #bb86fc; }
 
-        /* ----- MAIN LAYOUT ----- */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-            width: 100%;
-            flex: 1;
-        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; width: 100%; flex: 1; }
 
-        /* ----- LOADING & EMPTY ----- */
-        .loading {
-            text-align: center;
-            padding: 60px 20px;
-            font-size: 1.2rem;
-            color: #888;
-        }
-        .loading i {
-            font-size: 2.4rem;
-            display: block;
-            margin-bottom: 16px;
-            color: #bb86fc;
-        }
+        .loading { text-align: center; padding: 60px 20px; font-size: 1.2rem; color: #888; }
+        .loading i { font-size: 2.4rem; display: block; margin-bottom: 16px; color: #bb86fc; }
+        .no-results { text-align: center; padding: 60px 20px; color: #777; font-size: 1.1rem; }
 
-        .no-results {
-            text-align: center;
-            padding: 60px 20px;
-            color: #777;
-            font-size: 1.1rem;
-        }
-
-        /* ----- MANGA GRID ----- */
         .manga-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
             gap: 24px;
             margin-top: 10px;
         }
-
         .manga-card {
             background: #1a1a1a;
             border-radius: 12px;
@@ -144,7 +84,6 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
             border-color: #444;
         }
-
         .manga-card .cover {
             width: 100%;
             aspect-ratio: 2 / 3;
@@ -162,7 +101,6 @@
             object-fit: cover;
             display: block;
         }
-
         .manga-card .info {
             padding: 12px 14px 14px;
             flex: 1;
@@ -187,17 +125,9 @@
             flex-wrap: wrap;
             gap: 6px 12px;
         }
-        .manga-card .info .meta span {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .manga-card .info .meta i {
-            font-size: 0.65rem;
-            color: #777;
-        }
+        .manga-card .info .meta span { display: inline-flex; align-items: center; gap: 4px; }
+        .manga-card .info .meta i { font-size: 0.65rem; color: #777; }
 
-        /* ----- PAGINATION ----- */
         .pagination {
             display: flex;
             justify-content: center;
@@ -220,16 +150,9 @@
             background: #3a3a3a;
             border-color: #bb86fc;
         }
-        .pagination button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-        .pagination .page-info {
-            color: #aaa;
-            font-size: 0.95rem;
-        }
+        .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .pagination .page-info { color: #aaa; font-size: 0.95rem; }
 
-        /* ----- DETAIL VIEW (modal-like) ----- */
         .detail-overlay {
             display: none;
             position: fixed;
@@ -242,10 +165,7 @@
             align-items: flex-start;
             justify-content: center;
         }
-        .detail-overlay.active {
-            display: flex;
-        }
-
+        .detail-overlay.active { display: flex; }
         .detail-panel {
             background: #1a1a1a;
             max-width: 900px;
@@ -258,16 +178,9 @@
             animation: fadeUp 0.25s ease;
         }
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         .detail-close {
             position: absolute;
             top: 14px;
@@ -280,9 +193,7 @@
             transition: color 0.2s;
             line-height: 1;
         }
-        .detail-close:hover {
-            color: #fff;
-        }
+        .detail-close:hover { color: #fff; }
 
         .detail-top {
             display: flex;
@@ -298,26 +209,10 @@
             background: #222;
             aspect-ratio: 2 / 3;
         }
-        .detail-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .detail-info {
-            flex: 1;
-            min-width: 200px;
-        }
-        .detail-info h2 {
-            font-size: 1.8rem;
-            margin-bottom: 6px;
-            line-height: 1.2;
-        }
-        .detail-info .alt-titles {
-            color: #999;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-        }
+        .detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .detail-info { flex: 1; min-width: 200px; }
+        .detail-info h2 { font-size: 1.8rem; margin-bottom: 6px; line-height: 1.2; }
+        .detail-info .alt-titles { color: #999; font-size: 0.9rem; margin-bottom: 10px; }
         .detail-info .tags {
             display: flex;
             flex-wrap: wrap;
@@ -341,13 +236,8 @@
             padding-right: 6px;
             margin-top: 6px;
         }
-        .detail-info .desc::-webkit-scrollbar {
-            width: 4px;
-        }
-        .detail-info .desc::-webkit-scrollbar-thumb {
-            background: #444;
-            border-radius: 4px;
-        }
+        .detail-info .desc::-webkit-scrollbar { width: 4px; }
+        .detail-info .desc::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
 
         .detail-chapters {
             margin-top: 20px;
@@ -361,11 +251,7 @@
             align-items: center;
             gap: 10px;
         }
-        .detail-chapters h4 span {
-            font-weight: 400;
-            color: #888;
-            font-size: 0.85rem;
-        }
+        .detail-chapters h4 span { font-weight: 400; color: #888; font-size: 0.85rem; }
         .chapter-list {
             display: flex;
             flex-direction: column;
@@ -374,13 +260,8 @@
             overflow-y: auto;
             padding-right: 4px;
         }
-        .chapter-list::-webkit-scrollbar {
-            width: 4px;
-        }
-        .chapter-list::-webkit-scrollbar-thumb {
-            background: #444;
-            border-radius: 4px;
-        }
+        .chapter-list::-webkit-scrollbar { width: 4px; }
+        .chapter-list::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
         .chapter-item {
             display: flex;
             justify-content: space-between;
@@ -396,14 +277,8 @@
             background: #2a2a2a;
             border-left-color: #bb86fc;
         }
-        .chapter-item .ch-num {
-            font-weight: 500;
-        }
-        .chapter-item .ch-lang {
-            font-size: 0.7rem;
-            color: #888;
-            text-transform: uppercase;
-        }
+        .chapter-item .ch-num { font-weight: 500; }
+        .chapter-item .ch-lang { font-size: 0.7rem; color: #888; text-transform: uppercase; }
         .chapter-item a {
             color: #bb86fc;
             font-size: 0.85rem;
@@ -411,11 +286,8 @@
             align-items: center;
             gap: 6px;
         }
-        .chapter-item a i {
-            font-size: 0.75rem;
-        }
+        .chapter-item a i { font-size: 0.75rem; }
 
-        /* ----- FOOTER ----- */
         footer {
             text-align: center;
             padding: 24px 20px 18px;
@@ -424,462 +296,367 @@
             border-top: 1px solid #1a1a1a;
             margin-top: 10px;
         }
-        footer a {
-            color: #777;
-        }
-        footer a:hover {
-            color: #bb86fc;
-        }
+        footer a { color: #777; }
+        footer a:hover { color: #bb86fc; }
 
-        /* ----- RESPONSIVE TWEAKS ----- */
         @media (max-width: 600px) {
-            header {
-                padding: 12px 14px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .logo {
-                font-size: 1.3rem;
-                text-align: center;
-            }
-            .search-box {
-                flex: 1 1 auto;
-            }
-            .container {
-                padding: 12px;
-            }
-            .manga-grid {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-                gap: 16px;
-            }
-            .detail-panel {
-                padding: 20px 16px 24px;
-                margin: 10px 0;
-                border-radius: 12px;
-            }
-            .detail-top {
-                flex-direction: column;
-                align-items: center;
-                gap: 16px;
-            }
-            .detail-cover {
-                flex: 0 0 160px;
-                max-width: 160px;
-            }
-            .detail-info h2 {
-                font-size: 1.4rem;
-                text-align: center;
-            }
-            .detail-info .alt-titles {
-                text-align: center;
-            }
-            .detail-info .tags {
-                justify-content: center;
-            }
-            .detail-info .desc {
-                max-height: 100px;
-            }
-            .detail-chapters h4 {
-                font-size: 1rem;
-            }
-            .chapter-item {
-                font-size: 0.8rem;
-                padding: 6px 10px;
-                flex-wrap: wrap;
-                gap: 4px;
-            }
-            .pagination button {
-                padding: 6px 14px;
-                font-size: 0.85rem;
-            }
+            header { padding: 12px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+            .logo { font-size: 1.3rem; text-align: center; }
+            .search-box { flex: 1 1 auto; }
+            .container { padding: 12px; }
+            .manga-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+            .detail-panel { padding: 20px 16px 24px; margin: 10px 0; border-radius: 12px; }
+            .detail-top { flex-direction: column; align-items: center; gap: 16px; }
+            .detail-cover { flex: 0 0 160px; max-width: 160px; }
+            .detail-info h2 { font-size: 1.4rem; text-align: center; }
+            .detail-info .alt-titles { text-align: center; }
+            .detail-info .tags { justify-content: center; }
+            .detail-info .desc { max-height: 100px; }
+            .detail-chapters h4 { font-size: 1rem; }
+            .chapter-item { font-size: 0.8rem; padding: 6px 10px; flex-wrap: wrap; gap: 4px; }
+            .pagination button { padding: 6px 14px; font-size: 0.85rem; }
         }
-
         @media (max-width: 400px) {
-            .manga-grid {
-                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-                gap: 12px;
-            }
-            .manga-card .info h3 {
-                font-size: 0.8rem;
-            }
-            .manga-card .info .meta {
-                font-size: 0.65rem;
-            }
+            .manga-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+            .manga-card .info h3 { font-size: 0.8rem; }
+            .manga-card .info .meta { font-size: 0.65rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="logo">
-            <i class="fas fa-book-open"></i> Manga<span style="color:#e0e0e0;">Reader</span>
-        </div>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search manga..." autocomplete="off" />
-            <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
-        </div>
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <main class="container" id="mainContainer">
-        <!-- grid or loading will be rendered here -->
-    </main>
-
-    <!-- DETAIL OVERLAY -->
-    <div class="detail-overlay" id="detailOverlay">
-        <div class="detail-panel" id="detailPanel">
-            <button class="detail-close" id="detailClose" aria-label="Close details">&times;</button>
-            <div id="detailContent">
-                <!-- populated by JavaScript -->
-            </div>
-        </div>
+<header>
+    <div class="logo"><i class="fas fa-book-open"></i> Manga<span style="color:#e0e0e0;">Reader</span></div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search manga..." autocomplete="off" />
+        <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
     </div>
+</header>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>
-            Data provided by <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a> &bull;
-            Built with <i class="fas fa-heart" style="color:#bb86fc;font-size:0.7rem;"></i> for manga fans
-        </p>
-    </footer>
+<main class="container" id="mainContainer"></main>
 
-    <script>
-        // ----- CONFIG -----
-        const API_BASE = 'https://api.mangadex.org';
-        const COVER_BASE = 'https://uploads.mangadex.org/covers';
-        const LIMIT = 32; // items per page
+<div class="detail-overlay" id="detailOverlay">
+    <div class="detail-panel" id="detailPanel">
+        <button class="detail-close" id="detailClose" aria-label="Close details">&times;</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
 
-        // ----- STATE -----
-        let currentQuery = '';
-        let currentOffset = 0;
-        let currentTotal = 0;
-        let isLoading = false;
-        let currentMangaId = null; // for detail view
+<footer>
+    <p>Data provided by <a href="https://mangadex.org" target="_blank" rel="noopener">MangaDex</a> &bull; Built with <i class="fas fa-heart" style="color:#bb86fc;font-size:0.7rem;"></i> for manga fans</p>
+</footer>
 
-        // ----- DOM REFS -----
-        const container = document.getElementById('mainContainer');
-        const searchInput = document.getElementById('searchInput');
-        const searchBtn = document.getElementById('searchBtn');
-        const detailOverlay = document.getElementById('detailOverlay');
-        const detailContent = document.getElementById('detailContent');
-        const detailClose = document.getElementById('detailClose');
+<script>
+    // ----- CONFIG -----
+    const API_BASE = 'https://api.mangadex.org';
+    const COVER_BASE = 'https://uploads.mangadex.org/covers';
+    const LIMIT = 32;
 
-        // ----- HELPERS -----
-        function getCoverUrl(manga, size = 'medium') {
-            const rel = manga.relationships?.find(r => r.type === 'cover_art');
-            if (rel && rel.attributes?.fileName) {
-                return `${COVER_BASE}/${manga.id}/${rel.attributes.fileName}`;
-            }
-            return null;
+    // ----- STATE -----
+    let currentQuery = '';
+    let currentOffset = 0;
+    let currentTotal = 0;
+    let isLoading = false;
+
+    // ----- DOM REFS -----
+    const container = document.getElementById('mainContainer');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const detailOverlay = document.getElementById('detailOverlay');
+    const detailContent = document.getElementById('detailContent');
+    const detailClose = document.getElementById('detailClose');
+
+    // ----- HELPERS -----
+    function getCoverUrl(manga, size = 'medium') {
+        const rel = manga.relationships?.find(r => r.type === 'cover_art');
+        if (rel && rel.attributes?.fileName) {
+            return `${COVER_BASE}/${manga.id}/${rel.attributes.fileName}`;
         }
+        return null;
+    }
 
-        function getTitle(manga) {
-            const titles = manga.attributes?.title;
-            if (!titles) return 'Untitled';
-            return titles.en || titles['ja-ro'] || Object.values(titles)[0] || 'Untitled';
-        }
+    function getTitle(manga) {
+        const titles = manga.attributes?.title;
+        if (!titles) return 'Untitled';
+        return titles.en || titles['ja-ro'] || Object.values(titles)[0] || 'Untitled';
+    }
 
-        function getAltTitles(manga) {
-            const alt = manga.attributes?.altTitles || [];
-            return alt.map(t => Object.values(t)[0]).filter(Boolean);
-        }
+    function getAltTitles(manga) {
+        const alt = manga.attributes?.altTitles || [];
+        return alt.map(t => Object.values(t)[0]).filter(Boolean);
+    }
 
-        function getTags(manga) {
-            const tags = manga.attributes?.tags || [];
-            return tags.map(t => t.attributes?.name?.en || t.attributes?.name).filter(Boolean);
-        }
+    function getTags(manga) {
+        const tags = manga.attributes?.tags || [];
+        return tags.map(t => t.attributes?.name?.en || t.attributes?.name).filter(Boolean);
+    }
 
-        function getDescription(manga) {
-            const desc = manga.attributes?.description;
-            if (!desc) return 'No description available.';
-            return desc.en || Object.values(desc)[0] || 'No description available.';
-        }
+    function getDescription(manga) {
+        const desc = manga.attributes?.description;
+        if (!desc) return 'No description available.';
+        return desc.en || Object.values(desc)[0] || 'No description available.';
+    }
 
-        function getStatus(manga) {
-            const status = manga.attributes?.status || 'unknown';
-            return status.charAt(0).toUpperCase() + status.slice(1);
-        }
+    function getStatus(manga) {
+        const status = manga.attributes?.status || 'unknown';
+        return status.charAt(0).toUpperCase() + status.slice(1);
+    }
 
-        function getYear(manga) {
-            return manga.attributes?.year || '?';
-        }
+    function getYear(manga) {
+        return manga.attributes?.year || '?';
+    }
 
-        // ----- RENDER MANGA GRID -----
-        function renderMangaList(data) {
-            const mangaList = data.data || [];
-            const total = data.total || 0;
-            currentTotal = total;
+    // ----- RENDER MANGA GRID -----
+    function renderMangaList(data) {
+        const mangaList = data.data || [];
+        const total = data.total || 0;
+        currentTotal = total;
 
-            if (!mangaList.length) {
-                container.innerHTML = `
-                    <div class="no-results">
-                        <i class="fas fa-search" style="font-size:2.4rem;display:block;margin-bottom:12px;color:#555;"></i>
-                        No manga found. Try a different search!
-                    </div>
-                `;
-                return;
-            }
-
-            let html = `<div class="manga-grid">`;
-            for (const manga of mangaList) {
-                const title = getTitle(manga);
-                const cover = getCoverUrl(manga);
-                const year = getYear(manga);
-                const status = getStatus(manga);
-                const tags = getTags(manga).slice(0, 2);
-
-                html += `
-                    <div class="manga-card" data-id="${manga.id}">
-                        <div class="cover">
-                            ${cover ? `<img src="${cover}" alt="${title}" loading="lazy" />` : `<i class="fas fa-book"></i>`}
-                        </div>
-                        <div class="info">
-                            <h3>${title}</h3>
-                            <div class="meta">
-                                <span><i class="fas fa-calendar-alt"></i> ${year}</span>
-                                <span><i class="fas fa-tag"></i> ${status}</span>
-                                ${tags.length ? `<span><i class="fas fa-hashtag"></i> ${tags.join(', ')}</span>` : ''}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-            html += `</div>`;
-
-            // Pagination
-            const totalPages = Math.ceil(total / LIMIT);
-            const currentPage = Math.floor(currentOffset / LIMIT) + 1;
-            html += `
-                <div class="pagination">
-                    <button id="prevPage" ${currentOffset === 0 ? 'disabled' : ''}>
-                        <i class="fas fa-chevron-left"></i> Prev
-                    </button>
-                    <span class="page-info">Page ${currentPage} of ${totalPages || 1}</span>
-                    <button id="nextPage" ${currentOffset + LIMIT >= total ? 'disabled' : ''}>
-                        Next <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            `;
-
-            container.innerHTML = html;
-
-            // Attach card click events
-            document.querySelectorAll('.manga-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const id = card.dataset.id;
-                    if (id) openDetail(id);
-                });
-            });
-
-            // Pagination events
-            const prevBtn = document.getElementById('prevPage');
-            const nextBtn = document.getElementById('nextPage');
-            if (prevBtn) prevBtn.addEventListener('click', () => changePage(-1));
-            if (nextBtn) nextBtn.addEventListener('click', () => changePage(1));
-        }
-
-        // ----- FETCH MANGA LIST -----
-        async function fetchManga(query = '', offset = 0) {
-            if (isLoading) return;
-            isLoading = true;
+        if (!mangaList.length) {
             container.innerHTML = `
-                <div class="loading">
-                    <i class="fas fa-spinner fa-spin"></i>
-                    Loading manga...
+                <div class="no-results">
+                    <i class="fas fa-search" style="font-size:2.4rem;display:block;margin-bottom:12px;color:#555;"></i>
+                    No manga found. Try a different search!
+                </div>
+            `;
+            return;
+        }
+
+        let html = `<div class="manga-grid">`;
+        for (const manga of mangaList) {
+            const title = getTitle(manga);
+            const cover = getCoverUrl(manga);
+            const year = getYear(manga);
+            const status = getStatus(manga);
+            const tags = getTags(manga).slice(0, 2);
+
+            html += `
+                <div class="manga-card" data-id="${manga.id}">
+                    <div class="cover">
+                        ${cover ? `<img src="${cover}" alt="${title}" loading="lazy" />` : `<i class="fas fa-book"></i>`}
+                    </div>
+                    <div class="info">
+                        <h3>${title}</h3>
+                        <div class="meta">
+                            <span><i class="fas fa-calendar-alt"></i> ${year}</span>
+                            <span><i class="fas fa-tag"></i> ${status}</span>
+                            ${tags.length ? `<span><i class="fas fa-hashtag"></i> ${tags.join(', ')}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        html += `</div>`;
+
+        const totalPages = Math.ceil(total / LIMIT);
+        const currentPage = Math.floor(currentOffset / LIMIT) + 1;
+        html += `
+            <div class="pagination">
+                <button id="prevPage" ${currentOffset === 0 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i> Prev
+                </button>
+                <span class="page-info">Page ${currentPage} of ${totalPages || 1}</span>
+                <button id="nextPage" ${currentOffset + LIMIT >= total ? 'disabled' : ''}>
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        `;
+
+        container.innerHTML = html;
+
+        document.querySelectorAll('.manga-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const id = card.dataset.id;
+                if (id) openDetail(id);
+            });
+        });
+
+        const prevBtn = document.getElementById('prevPage');
+        const nextBtn = document.getElementById('nextPage');
+        if (prevBtn) prevBtn.addEventListener('click', () => changePage(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => changePage(1));
+    }
+
+    // ----- FETCH MANGA LIST -----
+    async function fetchManga(query = '', offset = 0) {
+        if (isLoading) return;
+        isLoading = true;
+        container.innerHTML = `
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading manga...
+            </div>
+        `;
+
+        try {
+            const params = new URLSearchParams({
+                limit: LIMIT,
+                offset: offset,
+                'order[followedCount]': 'desc',   // more stable than relevance
+                'contentRating[]': ['safe', 'suggestive'], // no erotica to avoid blocks
+                'includes[]': 'cover_art',
+            });
+
+            if (query.trim()) {
+                params.append('title', query.trim());
+                // When searching, order by relevance (still works)
+                params.set('order[relevance]', 'desc');
+                params.delete('order[followedCount]');
+            }
+
+            const url = `${API_BASE}/manga?${params.toString()}`;
+            console.log('Fetching:', url); // helps debugging
+
+            const resp = await fetch(url);
+            if (!resp.ok) {
+                const errorText = await resp.text();
+                throw new Error(`API returned ${resp.status}: ${errorText.slice(0, 100)}`);
+            }
+            const data = await resp.json();
+            renderMangaList(data);
+            currentOffset = offset;
+            currentQuery = query;
+        } catch (err) {
+            console.error('Fetch error:', err);
+            container.innerHTML = `
+                <div class="no-results" style="color:#e74c3c;">
+                    <i class="fas fa-exclamation-triangle" style="font-size:2.4rem;display:block;margin-bottom:12px;"></i>
+                    Failed to load manga. Please try again later.
+                    <br><small style="color:#888;display:block;margin-top:10px;">${err.message}</small>
+                    <br><small style="color:#666;">Check console for more details.</small>
+                </div>
+            `;
+        } finally {
+            isLoading = false;
+        }
+    }
+
+    // ----- CHANGE PAGE -----
+    function changePage(delta) {
+        const newOffset = currentOffset + delta * LIMIT;
+        if (newOffset < 0) return;
+        if (currentTotal > 0 && newOffset >= currentTotal) return;
+        fetchManga(currentQuery, newOffset);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----- DETAIL VIEW -----
+    async function openDetail(mangaId) {
+        if (isLoading) return;
+        detailOverlay.classList.add('active');
+        detailContent.innerHTML = `
+            <div class="loading" style="padding:30px 0;">
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading details...
+            </div>
+        `;
+
+        try {
+            const url = `${API_BASE}/manga/${mangaId}?includes[]=cover_art&includes[]=author&includes[]=artist`;
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`API error: ${resp.status}`);
+            const result = await resp.json();
+            const manga = result.data;
+            if (!manga) throw new Error('Manga not found');
+
+            // Fetch chapters (English, sorted desc)
+            const chapterParams = new URLSearchParams({
+                'manga': mangaId,
+                'limit': 100,
+                'translatedLanguage[]': ['en', 'gb', 'us'],
+                'order[chapter]': 'desc',
+                'contentRating[]': ['safe', 'suggestive'],
+                'includes[]': 'scanlation_group',
+            });
+            const chapResp = await fetch(`${API_BASE}/chapter?${chapterParams.toString()}`);
+            const chapData = chapResp.ok ? await chapResp.json() : { data: [] };
+            const chapters = chapData.data || [];
+
+            const title = getTitle(manga);
+            const cover = getCoverUrl(manga);
+            const altTitles = getAltTitles(manga);
+            const tags = getTags(manga);
+            const desc = getDescription(manga);
+            const status = getStatus(manga);
+            const year = getYear(manga);
+
+            let html = `
+                <div class="detail-top">
+                    <div class="detail-cover">
+                        ${cover ? `<img src="${cover}" alt="${title}" />` : `<i class="fas fa-book" style="font-size:4rem;color:#444;"></i>`}
+                    </div>
+                    <div class="detail-info">
+                        <h2>${title}</h2>
+                        ${altTitles.length ? `<div class="alt-titles">${altTitles.join(' &bull; ')}</div>` : ''}
+                        <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.9rem;color:#aaa;margin-bottom:6px;">
+                            <span><i class="fas fa-calendar-alt"></i> ${year}</span>
+                            <span><i class="fas fa-tag"></i> ${status}</span>
+                        </div>
+                        <div class="tags">${tags.map(t => `<span>${t}</span>`).join('')}</div>
+                        <div class="desc">${desc}</div>
+                    </div>
+                </div>
+                <div class="detail-chapters">
+                    <h4>Chapters <span>(${chapters.length} available)</span></h4>
+                    ${chapters.length === 0 ? `<p style="color:#777;font-size:0.9rem;">No chapters found in English.</p>` : `
+                        <div class="chapter-list">
+                            ${chapters.map(ch => {
+                                const chNum = ch.attributes?.chapter || '?';
+                                const chTitle = ch.attributes?.title || '';
+                                const lang = ch.attributes?.translatedLanguage?.[0] || 'en';
+                                const readerUrl = `https://mangadex.org/chapter/${ch.id}`;
+                                return `
+                                    <div class="chapter-item">
+                                        <span class="ch-num">Ch. ${chNum} ${chTitle ? `— ${chTitle}` : ''}</span>
+                                        <span style="display:flex;align-items:center;gap:10px;">
+                                            <span class="ch-lang">${lang.toUpperCase()}</span>
+                                            <a href="${readerUrl}" target="_blank" rel="noopener">
+                                                Read <i class="fas fa-external-link-alt"></i>
+                                            </a>
+                                        </span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `}
                 </div>
             `;
 
-            try {
-                const params = new URLSearchParams({
-                    limit: LIMIT,
-                    offset: offset,
-                    'order[relevance]': 'desc',
-                    'contentRating[]': ['safe', 'suggestive', 'erotica'],
-                    'includes[]': 'cover_art',
-                });
-
-                if (query.trim()) {
-                    params.append('title', query.trim());
-                } else {
-                    // If no query, get latest/popular by rating
-                    params.set('order[rating]', 'desc');
-                    params.delete('order[relevance]');
-                }
-
-                const url = `${API_BASE}/manga?${params.toString()}`;
-                const resp = await fetch(url);
-                if (!resp.ok) throw new Error(`API error: ${resp.status}`);
-                const data = await resp.json();
-                renderMangaList(data);
-                currentOffset = offset;
-                currentQuery = query;
-            } catch (err) {
-                console.error(err);
-                container.innerHTML = `
-                    <div class="no-results" style="color:#e74c3c;">
-                        <i class="fas fa-exclamation-triangle" style="font-size:2.4rem;display:block;margin-bottom:12px;"></i>
-                        Failed to load manga. Please try again later.
-                        <br><small style="color:#666;">${err.message}</small>
-                    </div>
-                `;
-            } finally {
-                isLoading = false;
-            }
-        }
-
-        // ----- CHANGE PAGE -----
-        function changePage(delta) {
-            const newOffset = currentOffset + delta * LIMIT;
-            if (newOffset < 0) return;
-            if (currentTotal > 0 && newOffset >= currentTotal) return;
-            fetchManga(currentQuery, newOffset);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ----- DETAIL VIEW -----
-        async function openDetail(mangaId) {
-            if (isLoading) return;
-            detailOverlay.classList.add('active');
+            detailContent.innerHTML = html;
+        } catch (err) {
+            console.error('Detail error:', err);
             detailContent.innerHTML = `
-                <div class="loading" style="padding:30px 0;">
-                    <i class="fas fa-spinner fa-spin"></i>
-                    Loading details...
+                <div style="text-align:center;padding:30px 0;color:#e74c3c;">
+                    <i class="fas fa-exclamation-triangle" style="font-size:2.4rem;display:block;margin-bottom:12px;"></i>
+                    Failed to load details.
+                    <br><small style="color:#666;">${err.message}</small>
                 </div>
             `;
-            currentMangaId = mangaId;
-
-            try {
-                // Fetch manga detail with cover & author
-                const url = `${API_BASE}/manga/${mangaId}?includes[]=cover_art&includes[]=author&includes[]=artist`;
-                const resp = await fetch(url);
-                if (!resp.ok) throw new Error(`API error: ${resp.status}`);
-                const result = await resp.json();
-                const manga = result.data;
-                if (!manga) throw new Error('Manga not found');
-
-                // Fetch chapters (first 100, sorted by chapter number)
-                const chapterParams = new URLSearchParams({
-                    'manga': mangaId,
-                    'limit': 100,
-                    'translatedLanguage[]': ['en', 'gb', 'us'],
-                    'order[chapter]': 'desc',
-                    'contentRating[]': ['safe', 'suggestive', 'erotica'],
-                    'includes[]': 'scanlation_group',
-                });
-                const chapResp = await fetch(`${API_BASE}/chapter?${chapterParams.toString()}`);
-                const chapData = chapResp.ok ? await chapResp.json() : { data: [] };
-                const chapters = chapData.data || [];
-
-                // Build detail HTML
-                const title = getTitle(manga);
-                const cover = getCoverUrl(manga);
-                const altTitles = getAltTitles(manga);
-                const tags = getTags(manga);
-                const desc = getDescription(manga);
-                const status = getStatus(manga);
-                const year = getYear(manga);
-
-                let html = `
-                    <div class="detail-top">
-                        <div class="detail-cover">
-                            ${cover ? `<img src="${cover}" alt="${title}" />` : `<i class="fas fa-book" style="font-size:4rem;color:#444;"></i>`}
-                        </div>
-                        <div class="detail-info">
-                            <h2>${title}</h2>
-                            ${altTitles.length ? `<div class="alt-titles">${altTitles.join(' &bull; ')}</div>` : ''}
-                            <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.9rem;color:#aaa;margin-bottom:6px;">
-                                <span><i class="fas fa-calendar-alt"></i> ${year}</span>
-                                <span><i class="fas fa-tag"></i> ${status}</span>
-                            </div>
-                            <div class="tags">
-                                ${tags.map(t => `<span>${t}</span>`).join('')}
-                            </div>
-                            <div class="desc">${desc}</div>
-                        </div>
-                    </div>
-                `;
-
-                // Chapters
-                html += `<div class="detail-chapters">`;
-                html += `<h4>Chapters <span>(${chapters.length} available)</span></h4>`;
-                if (chapters.length === 0) {
-                    html += `<p style="color:#777;font-size:0.9rem;">No chapters found in English.</p>`;
-                } else {
-                    html += `<div class="chapter-list">`;
-                    for (const ch of chapters) {
-                        const chNum = ch.attributes?.chapter || '?';
-                        const chVol = ch.attributes?.volume || '?';
-                        const chTitle = ch.attributes?.title || '';
-                        const lang = ch.attributes?.translatedLanguage?.[0] || 'en';
-                        const chId = ch.id;
-                        // Build a reader URL: using MangaDex's native reader
-                        const readerUrl = `https://mangadex.org/chapter/${chId}`;
-                        html += `
-                            <div class="chapter-item">
-                                <span class="ch-num">Ch. ${chNum} ${chTitle ? `— ${chTitle}` : ''}</span>
-                                <span style="display:flex;align-items:center;gap:10px;">
-                                    <span class="ch-lang">${lang.toUpperCase()}</span>
-                                    <a href="${readerUrl}" target="_blank" rel="noopener">
-                                        Read <i class="fas fa-external-link-alt"></i>
-                                    </a>
-                                </span>
-                            </div>
-                        `;
-                    }
-                    html += `</div>`;
-                }
-                html += `</div>`;
-
-                detailContent.innerHTML = html;
-
-            } catch (err) {
-                console.error(err);
-                detailContent.innerHTML = `
-                    <div style="text-align:center;padding:30px 0;color:#e74c3c;">
-                        <i class="fas fa-exclamation-triangle" style="font-size:2.4rem;display:block;margin-bottom:12px;"></i>
-                        Failed to load details.
-                        <br><small style="color:#666;">${err.message}</small>
-                    </div>
-                `;
-            }
         }
+    }
 
-        // ----- CLOSE DETAIL -----
-        function closeDetail() {
-            detailOverlay.classList.remove('active');
-            currentMangaId = null;
-        }
+    // ----- CLOSE DETAIL -----
+    function closeDetail() {
+        detailOverlay.classList.remove('active');
+    }
 
-        // ----- SEARCH HANDLER -----
-        function handleSearch() {
-            const query = searchInput.value.trim();
-            fetchManga(query, 0);
-        }
+    // ----- SEARCH HANDLER -----
+    function handleSearch() {
+        const query = searchInput.value.trim();
+        fetchManga(query, 0);
+    }
 
-        // ----- INIT -----
-        function init() {
-            // Load initial manga (popular by rating)
-            fetchManga('', 0);
+    // ----- INIT -----
+    function init() {
+        fetchManga('', 0);
+        searchBtn.addEventListener('click', handleSearch);
+        searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSearch(); });
+        detailClose.addEventListener('click', closeDetail);
+        detailOverlay.addEventListener('click', (e) => { if (e.target === detailOverlay) closeDetail(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+    }
 
-            // Event listeners
-            searchBtn.addEventListener('click', handleSearch);
-            searchInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') handleSearch();
-            });
-            detailClose.addEventListener('click', closeDetail);
-            detailOverlay.addEventListener('click', (e) => {
-                if (e.target === detailOverlay) closeDetail();
-            });
-            // Close on Escape key
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeDetail();
-            });
-        }
-
-        // Run
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+    document.addEventListener('DOMContentLoaded', init);
+</script>
 </body>
 </html>
